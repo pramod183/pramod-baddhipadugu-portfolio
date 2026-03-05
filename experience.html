@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experience — Pramod Baddhipadugu</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+.exp-content { padding: 64px 80px 100px; max-width: 1100px; margin: 0 auto; }
+.exp-cols { display: grid; grid-template-columns: 1fr 340px; gap: 60px; align-items: start; }
+
+/* ── Timeline ── */
+.timeline { position: relative; }
+.timeline::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: var(--b1); }
+.tl-item { position: relative; padding-left: 32px; margin-bottom: 2px; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot {
+  position: absolute; left: -5px; top: 26px;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--acc); border: 2px solid var(--bg);
+  transition: transform .2s;
+}
+.tl-item:hover .tl-dot { transform: scale(1.3); }
+.tl-card {
+  background: var(--s1); border: 1px solid var(--b1);
+  border-radius: var(--r); overflow: hidden;
+  transition: border-color .2s; margin-bottom: 12px;
+}
+.tl-card.open { border-color: var(--b2); }
+.tl-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 24px; cursor: pointer;
+}
+.tl-header:hover { background: rgba(255,255,255,.02); }
+.tl-left { display: flex; flex-direction: column; gap: 4px; }
+.tl-role { font-size: 16px; font-weight: 600; }
+.tl-org { font-size: 13px; color: var(--m1); }
+.tl-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.tl-date { font-family: var(--mono); font-size: 11px; color: var(--m2); white-space: nowrap; }
+.tl-type { font-family: var(--mono); font-size: 10px; color: var(--acc); letter-spacing: .1em; background: rgba(200,241,53,.08); border: 1px solid rgba(200,241,53,.2); padding: 2px 8px; border-radius: 12px; }
+.tl-arrow { color: var(--m2); transition: transform .3s; font-size: 16px; margin-left: 16px; }
+.tl-card.open .tl-arrow { transform: rotate(180deg); }
+.tl-body { display: none; padding: 0 24px 22px; }
+.tl-card.open .tl-body { display: block; }
+.tl-body ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.tl-body li { font-size: 14px; color: var(--m1); line-height: 1.7; display: flex; gap: 10px; }
+.tl-body li::before { content: "->"; color: var(--acc); flex-shrink: 0; font-family: var(--mono); font-size: 12px; margin-top: 2px; }
+
+/* ── Sidebar ── */
+.exp-sidebar { display: flex; flex-direction: column; gap: 24px; position: sticky; top: 100px; }
+.sidebar-card { background: var(--s1); border: 1px solid var(--b1); border-radius: var(--r); padding: 24px; }
+.sc-title { font-family: var(--mono); font-size: 10px; color: var(--acc); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.sc-title::after { content:""; flex:1; height:1px; background:var(--b2); }
+.cert-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--b1); }
+.cert-item:last-child { border-bottom: none; padding-bottom: 0; }
+.ci-icon { font-size: 20px; flex-shrink: 0; }
+.ci-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.ci-issuer { font-size: 11px; color: var(--m1); font-family: var(--mono); }
+.stat-row { display: flex; flex-direction: column; gap: 12px; }
+.stat-item { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--b1); }
+.stat-item:last-child { border-bottom: none; }
+.si-label { font-size: 13px; color: var(--m1); }
+.si-val { font-family: var(--mono); font-size: 14px; color: var(--acc); }
+
+/* ── Download CTA ── */
+.dl-cta {
+  margin-top: 60px;
+  padding: 40px;
+  background: var(--s1);
+  border: 1px solid var(--b1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.dl-title { font-family: var(--serif); font-size: 28px; margin-bottom: 8px; }
+.dl-sub { font-size: 14px; color: var(--m1); }
+
+@media (max-width: 900px) {
+  .exp-content { padding: 40px 24px 60px; }
+  .exp-cols { grid-template-columns: 1fr; }
+  .exp-sidebar { position: static; }
+  .dl-cta { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="experience.html">Experience</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<nav class="nav" id="mainNav">
+  <a class="nav-logo" href="index.html"><div class="nav-logo-dot"></div>pramod.dev</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-status"><div class="status-dot"></div>open to placement</div>
+    <a class="nav-hire" href="contact.html">hire me</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="page-hero-tag">Resume</div>
+    <h1 style="font-family:var(--serif);font-size:clamp(44px,6vw,88px);line-height:.95;margin-bottom:20px;">Experience &amp;<br><em style="font-style:italic;color:var(--acc)">Education</em></h1>
+    <p style="font-size:16px;color:var(--m1);max-width:480px;line-height:1.8;">Academic and professional background — from Google Cloud internship to UEL MSc coursework achieving 96% CNN accuracy.</p>
+    <div class="page-hero-num">04</div>
+  </div>
+
+  <div class="exp-content">
+    <div class="exp-cols">
+      <!-- Timeline -->
+      <div>
+        <div class="label reveal">Work &amp; Study</div>
+
+        <div class="timeline reveal reveal-d1">
+
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-card open">
+              <div class="tl-header" onclick="toggleExp(this)">
+                <div class="tl-left">
+                  <div class="tl-role">Data Science Intern</div>
+                  <div class="tl-org">Google Cloud / UpGrad</div>
+                </div>
+                <div class="tl-right">
+                  <span class="tl-date">May 2024</span>
+                  <span class="tl-type">Internship</span>
+                  <span class="tl-arrow">v</span>
+                </div>
+              </div>
+              <div class="tl-body"><ul>
+                <li>Improved model accuracy by 18% through feature engineering and hyperparameter tuning on large-scale datasets</li>
+                <li>Reduced stakeholder feedback cycles by 12% by building automated data validation pipelines</li>
+                <li>Deployed scalable ML workflows on Google Cloud Platform using Cloud Storage and BigQuery</li>
+                <li>Collaborated on data preprocessing pipelines handling 100K+ records for model training and evaluation</li>
+                <li>Produced reports and visualisations communicating model insights to non-technical stakeholders</li>
+              </ul></div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--acc2)"></div>
+            <div class="tl-card">
+              <div class="tl-header" onclick="toggleExp(this)">
+                <div class="tl-left">
+                  <div class="tl-role">MSc Computer Science — Industrial Placement</div>
+                  <div class="tl-org">University of East London</div>
+                </div>
+                <div class="tl-right">
+                  <span class="tl-date">Sep 2024 – Present</span>
+                  <span class="tl-type" style="color:var(--acc2);background:rgba(61,245,176,.08);border-color:rgba(61,245,176,.2)">Postgraduate</span>
+                  <span class="tl-arrow">v</span>
+                </div>
+              </div>
+              <div class="tl-body"><ul>
+                <li>Modules: Advanced Machine Learning, Deep Learning, Cloud Computing, Data Engineering, Software Architecture</li>
+                <li>CN7023 Coursework: Custom CNN classifier achieving 96.38% test accuracy on 36-class fruit/veg dataset</li>
+                <li>Industrial Placement pathway — seeking 12-month placement in SWE / ML / Data / Cloud Engineering</li>
+                <li>Projects span computer vision, NLP, cybersecurity ML, data analytics, and Java systems programming</li>
+              </ul></div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--acc3)"></div>
+            <div class="tl-card">
+              <div class="tl-header" onclick="toggleExp(this)">
+                <div class="tl-left">
+                  <div class="tl-role">Bachelor's in Computer Science</div>
+                  <div class="tl-org">Lovely Professional University</div>
+                </div>
+                <div class="tl-right">
+                  <span class="tl-date">2020 – 2024</span>
+                  <span class="tl-type" style="color:var(--acc3);background:rgba(245,163,48,.08);border-color:rgba(245,163,48,.2)">Undergraduate</span>
+                  <span class="tl-arrow">v</span>
+                </div>
+              </div>
+              <div class="tl-body"><ul>
+                <li>Strong foundation in algorithms, data structures, OOP, database systems, and software engineering</li>
+                <li>Final year projects: AI healthcare chatbot and fine-grained sentiment analysis system</li>
+                <li>Core programming languages: Python, Java, C, SQL</li>
+                <li>Completed multiple coursework projects in operating systems, computer networks, and web development</li>
+              </ul></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Download CTA -->
+        <div class="dl-cta reveal">
+          <div>
+            <div class="dl-title">Full CV / Resume</div>
+            <div class="dl-sub">Download my complete CV with all projects, skills, and references.</div>
+          </div>
+          <a class="btn-p" href="Pramod_Baddhipadugu_CV.pdf" download>Download CV (PDF)</a>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="exp-sidebar reveal reveal-d2">
+
+        <div class="sidebar-card">
+          <div class="sc-title">At a glance</div>
+          <div class="stat-row">
+            <div class="stat-item"><span class="si-label">Location</span><span class="si-val">London, UK</span></div>
+            <div class="stat-item"><span class="si-label">Visa</span><span class="si-val">Student</span></div>
+            <div class="stat-item"><span class="si-label">Term time</span><span class="si-val">20 hrs/wk</span></div>
+            <div class="stat-item"><span class="si-label">Holidays</span><span class="si-val">Full-time</span></div>
+            <div class="stat-item"><span class="si-label">Placement</span><span class="si-val">6 months</span></div>
+            <div class="stat-item"><span class="si-label">Status</span><span class="si-val" style="color:var(--acc2)">Open ✓</span></div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sc-title">Certifications</div>
+          <div class="cert-item">
+            <span class="ci-icon">&#128013;</span>
+            <div><div class="ci-name">Python for Data Science</div><div class="ci-issuer">IBM · Jul 2023</div></div>
+          </div>
+          <div class="cert-item">
+            <span class="ci-icon">&#129302;</span>
+            <div><div class="ci-name">Machine Learning Using Python</div><div class="ci-issuer">UpGrad · Jun 2023</div></div>
+          </div>
+          <div class="cert-item">
+            <span class="ci-icon">&#127795;</span>
+            <div><div class="ci-name">Data Structures &amp; Algorithms</div><div class="ci-issuer">GeeksforGeeks · Jul 2022</div></div>
+          </div>
+          <div class="cert-item">
+            <span class="ci-icon">&#9729;</span>
+            <div><div class="ci-name">Data Science Internship</div><div class="ci-issuer">Google Cloud / UpGrad · May 2024</div></div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sc-title">Interests</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="sg-tag" style="font-size:12px">Large Language Models</span>
+            <span class="sg-tag" style="font-size:12px">MLOps</span>
+            <span class="sg-tag" style="font-size:12px">Edge AI</span>
+            <span class="sg-tag" style="font-size:12px">Responsible AI</span>
+            <span class="sg-tag" style="font-size:12px">Time Series</span>
+            <span class="sg-tag" style="font-size:12px">Cloud Architecture</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-left">
+    <span class="footer-copy">© 2025 Pramod Baddhipadugu</span>
+    <span class="footer-tagline">Built with <span>HTML · CSS · JS</span></span>
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/pramod183" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/pramodreddyb" target="_blank">LinkedIn</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

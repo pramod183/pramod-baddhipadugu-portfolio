@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pramod Baddhipadugu — ML & AI Engineer</title>
+<meta name="description" content="Portfolio of Pramod Baddhipadugu — MSc CS at UEL. Machine Learning, Deep Learning, NLP, Cloud Engineering. Seeking placement in London.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 80px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(var(--s2) 1px, transparent 1px), linear-gradient(90deg, var(--s2) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 80% at 65% 40%, black 20%, transparent 80%);
+  opacity: .5;
+}
+.hero-glow {
+  position: absolute; top: -200px; right: -150px;
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(200,241,53,.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute; bottom: -200px; left: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(61,245,176,.05) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px; color: var(--acc);
+  letter-spacing: .2em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 32px;
+  animation: heroUp .8s both;
+}
+.hero-eyebrow::before { content: ""; width: 48px; height: 1px; background: var(--acc); }
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(54px, 9vw, 124px);
+  line-height: .9;
+  margin-bottom: 10px;
+  animation: heroUp .8s .08s both;
+}
+.hero-h1 em { font-style: italic; color: var(--acc); }
+.hero-h2 {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3.5vw, 48px);
+  color: var(--m1);
+  line-height: 1.15;
+  margin-bottom: 40px;
+  animation: heroUp .8s .16s both;
+}
+.hero-desc {
+  max-width: 500px; font-size: 16px; color: var(--m1);
+  line-height: 1.9; margin-bottom: 52px;
+  animation: heroUp .8s .24s both;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: heroUp .8s .32s both; }
+.hero-stats {
+  display: flex; gap: 0;
+  margin-top: 88px; padding-top: 48px;
+  border-top: 1px solid var(--b1);
+  animation: heroUp .8s .44s both;
+  flex-wrap: wrap;
+}
+.stat {
+  padding-right: 48px;
+  margin-right: 48px;
+  border-right: 1px solid var(--b1);
+}
+.stat:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+.stat-n { font-family: var(--serif); font-size: 48px; color: var(--acc); line-height: 1; }
+.stat-l { font-size: 11px; color: var(--m1); font-family: var(--mono); letter-spacing: .08em; margin-top: 4px; text-transform: uppercase; }
+.scroll-hint {
+  position: absolute; bottom: 40px; right: 80px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: heroUp .8s .6s both;
+}
+.scroll-hint span { font-family: var(--mono); font-size: 10px; color: var(--m2); writing-mode: vertical-rl; letter-spacing: .18em; }
+.scroll-line { width: 1px; height: 60px; background: linear-gradient(var(--acc), transparent); animation: scPulse 2.5s ease-in-out infinite; }
+@keyframes scPulse { 0%,100%{opacity:.25} 50%{opacity:.9} }
+@keyframes heroUp { from{opacity:0;transform:translateY(32px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  border-top: 1px solid var(--b1);
+  border-bottom: 1px solid var(--b1);
+  overflow: hidden;
+  padding: 16px 0;
+  background: var(--s1);
+}
+.marquee-track {
+  display: flex;
+  gap: 0;
+  animation: marquee 28s linear infinite;
+  width: max-content;
+}
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-item {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--m2);
+  letter-spacing: .12em;
+  padding: 0 40px;
+  border-right: 1px solid var(--b1);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.marquee-item span { color: var(--acc); margin-right: 8px; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── FEATURED PROJECTS PREVIEW ── */
+.home-projects { padding: 100px 80px; max-width: 1300px; margin: 0 auto; }
+.hp-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 16px; }
+.hp-grid2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.hp-card {
+  background: var(--s1);
+  border: 1px solid var(--b1);
+  border-radius: 12px;
+  padding: 32px;
+  transition: all .35s;
+  position: relative;
+  overflow: hidden;
+}
+.hp-card::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(200,241,53,.04), transparent 60%);
+  opacity: 0;
+  transition: opacity .35s;
+}
+.hp-card:hover { border-color: var(--b3); transform: translateY(-3px); box-shadow: 0 24px 64px rgba(0,0,0,.6); }
+.hp-card:hover::before { opacity: 1; }
+.hp-card.accent { border-color: rgba(200,241,53,.2); background: linear-gradient(135deg, rgba(200,241,53,.04), var(--s1)); }
+.hp-cat { font-family: var(--mono); font-size: 10px; color: var(--acc); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
+.hp-title { font-family: var(--serif); font-size: clamp(20px, 2.5vw, 28px); line-height: 1.1; margin-bottom: 12px; }
+.hp-desc { font-size: 13px; color: var(--m1); line-height: 1.75; margin-bottom: 20px; }
+.hp-metric {
+  display: inline-flex; gap: 6px; align-items: center;
+  background: rgba(200,241,53,.07);
+  border: 1px solid rgba(200,241,53,.18);
+  color: var(--acc); font-family: var(--mono); font-size: 11px;
+  padding: 5px 12px; border-radius: 20px;
+  margin-bottom: 18px;
+}
+.hp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.hp-tag { font-size: 11px; font-family: var(--mono); padding: 3px 10px; background: var(--s2); border: 1px solid var(--b1); border-radius: 20px; color: var(--m2); }
+.hp-arrow {
+  position: absolute; top: 28px; right: 28px;
+  width: 32px; height: 32px; border: 1px solid var(--b2);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--m2);
+  transition: all .2s;
+}
+.hp-card:hover .hp-arrow { border-color: var(--acc); color: var(--acc); }
+
+/* ── CTA BAND ── */
+.cta-band {
+  margin: 0 80px 100px;
+  border: 1px solid var(--b1);
+  border-radius: 16px;
+  padding: 64px 80px;
+  background: var(--s1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  position: relative;
+  overflow: hidden;
+}
+.cta-band::before {
+  content: "";
+  position: absolute; top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(200,241,53,.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-title { font-family: var(--serif); font-size: clamp(28px, 4vw, 52px); line-height: 1.05; margin-bottom: 12px; }
+.cta-sub { font-size: 15px; color: var(--m1); line-height: 1.7; max-width: 400px; }
+.cta-btns { display: flex; gap: 12px; flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  #hero { padding: 120px 24px 80px; }
+  .scroll-hint { display: none; }
+  .home-projects { padding: 60px 24px; }
+  .hp-grid { grid-template-columns: 1fr; }
+  .hp-grid2 { grid-template-columns: 1fr; }
+  .cta-band { margin: 0 24px 60px; padding: 40px 28px; flex-direction: column; }
+  .hero-stats { gap: 24px; }
+  .stat { border-right: none; padding-right: 0; margin-right: 0; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--b1); }
+  .stat:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="experience.html">Experience</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- Nav -->
+<nav class="nav" id="mainNav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-dot"></div>pramod.dev
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-status">
+      <div class="status-dot"></div>
+      open to placement
+    </div>
+    <a class="nav-hire" href="contact.html">hire me</a>
+  </div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <p class="hero-eyebrow">MSc CS · University of East London · London, UK</p>
+  <h1 class="hero-h1">Pramod<br><em>Baddhipadugu</em></h1>
+  <h2 class="hero-h2">ML &amp; AI Engineer</h2>
+  <p class="hero-desc">Building intelligent systems with deep learning, NLP, computer vision, and cloud-native deployments. Seeking a 12-month placement year in London.</p>
+  <div class="hero-btns">
+    <a class="btn-p" href="projects.html">View Projects</a>
+    <a class="btn-o" href="contact.html">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">7+</div><div class="stat-l">Projects Built</div></div>
+    <div class="stat"><div class="stat-n">96%</div><div class="stat-l">Best Model Accuracy</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">Certifications</div></div>
+    <div class="stat"><div class="stat-n">3+</div><div class="stat-l">Years Coding</div></div>
+  </div>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>*</span>TensorFlow</div>
+    <div class="marquee-item"><span>*</span>Python</div>
+    <div class="marquee-item"><span>*</span>Deep Learning</div>
+    <div class="marquee-item"><span>*</span>96.38% CNN Accuracy</div>
+    <div class="marquee-item"><span>*</span>NLP &amp; Sentiment Analysis</div>
+    <div class="marquee-item"><span>*</span>Google Cloud</div>
+    <div class="marquee-item"><span>*</span>Computer Vision</div>
+    <div class="marquee-item"><span>*</span>XGBoost</div>
+    <div class="marquee-item"><span>*</span>Django</div>
+    <div class="marquee-item"><span>*</span>Seeking London Placement</div>
+    <div class="marquee-item"><span>*</span>TensorFlow</div>
+    <div class="marquee-item"><span>*</span>Python</div>
+    <div class="marquee-item"><span>*</span>Deep Learning</div>
+    <div class="marquee-item"><span>*</span>96.38% CNN Accuracy</div>
+    <div class="marquee-item"><span>*</span>NLP &amp; Sentiment Analysis</div>
+    <div class="marquee-item"><span>*</span>Google Cloud</div>
+    <div class="marquee-item"><span>*</span>Computer Vision</div>
+    <div class="marquee-item"><span>*</span>XGBoost</div>
+    <div class="marquee-item"><span>*</span>Django</div>
+    <div class="marquee-item"><span>*</span>Seeking London Placement</div>
+  </div>
+</div>
+
+<!-- FEATURED PROJECTS -->
+<div class="home-projects">
+  <div class="label reveal">Featured Work</div>
+  <h2 class="sec-title reveal reveal-d1">Projects that define<br><em>my capabilities</em></h2>
+
+  <div class="hp-grid reveal reveal-d2">
+    <a class="hp-card accent" href="projects.html">
+      <div class="hp-cat">Computer Vision · Deep Learning</div>
+      <h3 class="hp-title">Fruits &amp; Vegetables CNN Classifier</h3>
+      <div class="hp-metric">96.38% Accuracy · 36 Classes</div>
+      <p class="hp-desc">Custom CNN from scratch in TensorFlow/Keras. 3,825 images, data augmentation, per-epoch checkpointing. UEL CN7023 coursework.</p>
+      <div class="hp-tags">
+        <span class="hp-tag">TensorFlow</span>
+        <span class="hp-tag">CNN</span>
+        <span class="hp-tag">Keras</span>
+        <span class="hp-tag">Scikit-learn</span>
+      </div>
+      <div class="hp-arrow">↗</div>
+    </a>
+    <a class="hp-card" href="projects.html">
+      <div class="hp-cat">NLP · Deep Learning</div>
+      <h3 class="hp-title">Fine-Grained Sentiment Analysis</h3>
+      <div class="hp-metric">5-Class · CNN + ANN + LSTM</div>
+      <p class="hp-desc">Django web app comparing three DL models with GloVe 100d embeddings and live Twitter search.</p>
+      <div class="hp-tags">
+        <span class="hp-tag">Django</span>
+        <span class="hp-tag">LSTM</span>
+        <span class="hp-tag">GloVe</span>
+      </div>
+      <div class="hp-arrow">↗</div>
+    </a>
+  </div>
+
+  <div class="hp-grid2 reveal reveal-d3">
+    <a class="hp-card" href="projects.html">
+      <div class="hp-cat">Cybersecurity · ML</div>
+      <h3 class="hp-title">ML Malware Detection</h3>
+      <div class="hp-metric">Random Forest · PE Analysis</div>
+      <p class="hp-desc">Static file scanning without execution. Streamlit + CLI interface.</p>
+      <div class="hp-tags"><span class="hp-tag">Scikit-learn</span><span class="hp-tag">Streamlit</span></div>
+      <div class="hp-arrow">↗</div>
+    </a>
+    <a class="hp-card" href="projects.html">
+      <div class="hp-cat">Healthcare AI</div>
+      <h3 class="hp-title">AI Healthcare Chatbot</h3>
+      <div class="hp-metric">132 Symptoms · 41 Diseases</div>
+      <p class="hp-desc">Decision tree chatbot with Tkinter GUI and confidence scoring.</p>
+      <div class="hp-tags"><span class="hp-tag">Python</span><span class="hp-tag">Tkinter</span></div>
+      <div class="hp-arrow">↗</div>
+    </a>
+    <a class="hp-card" href="projects.html">
+      <div class="hp-cat">ML · Explainability</div>
+      <h3 class="hp-title">Customer Churn Prediction</h3>
+      <div class="hp-metric">87% Accuracy · +11% Baseline</div>
+      <p class="hp-desc">XGBoost + SMOTE + SHAP explainability report for stakeholders.</p>
+      <div class="hp-tags"><span class="hp-tag">XGBoost</span><span class="hp-tag">SHAP</span></div>
+      <div class="hp-arrow">↗</div>
+    </a>
+  </div>
+
+  <div style="text-align:center;margin-top:48px" class="reveal">
+    <a class="btn-o" href="projects.html">View All 7 Projects →</a>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band reveal">
+  <div>
+    <h2 class="cta-title">Open to placement<br><em style="font-style:italic;color:var(--acc)">opportunities</em></h2>
+    <p class="cta-sub">Seeking a 12-month placement year in London — SWE, ML Engineering, Data Science, or Cloud. Student visa, available full-time during holidays.</p>
+  </div>
+  <div class="cta-btns">
+    <a class="btn-p" href="contact.html">Get in Touch</a>
+    <a class="btn-o" href="experience.html">View Resume</a>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-left">
+    <span class="footer-copy">© 2025 Pramod Baddhipadugu</span>
+    <span class="footer-tagline">Built with <span>HTML · CSS · JS</span> — no frameworks</span>
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/pramod183" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/pramodreddyb" target="_blank">LinkedIn</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

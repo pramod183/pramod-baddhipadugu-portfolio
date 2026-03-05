@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Pramod Baddhipadugu</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+.about-content { padding: 64px 80px 100px; max-width: 1200px; margin: 0 auto; }
+.about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: start; margin-bottom: 80px; }
+.about-bio { font-size: 17px; color: var(--m1); line-height: 1.95; margin-bottom: 28px; }
+.about-bio strong { color: var(--tx); font-weight: 600; }
+.about-bio a { color: var(--acc); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.about-bio a:hover { border-bottom-color: var(--acc); }
+.about-highlights { display: flex; flex-direction: column; gap: 12px; margin-top: 36px; }
+.hl-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 18px 22px;
+  background: var(--s1); border: 1px solid var(--b1);
+  border-radius: var(--r); transition: border-color .2s, transform .2s;
+}
+.hl-item:hover { border-color: var(--acc); transform: translateX(4px); }
+.hl-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.hl-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.hl-desc { font-size: 13px; color: var(--m1); line-height: 1.6; }
+
+/* ── Skills ── */
+.skills-section { margin-bottom: 80px; }
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.sg { background: var(--s1); border: 1px solid var(--b1); border-radius: var(--r); padding: 22px; transition: border-color .2s; }
+.sg:hover { border-color: var(--b3); }
+.sg-label { font-family: var(--mono); font-size: 10px; color: var(--acc); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.sg-label::after { content:""; flex:1; height:1px; background: var(--b2); }
+.sg-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.sg-tag { font-size: 12px; font-family: var(--mono); padding: 4px 10px; background: var(--s2); border: 1px solid var(--b1); border-radius: 20px; color: var(--m1); transition: all .15s; }
+.sg-tag:hover { border-color: var(--acc); color: var(--acc); }
+
+/* ── What I bring ── */
+.values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.value-card {
+  background: var(--s1); border: 1px solid var(--b1);
+  border-radius: var(--r); padding: 28px;
+  transition: all .25s;
+}
+.value-card:hover { border-color: var(--b3); transform: translateY(-3px); }
+.value-num { font-family: var(--serif); font-size: 48px; color: var(--b2); line-height: 1; margin-bottom: 12px; }
+.value-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.value-desc { font-size: 14px; color: var(--m1); line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .about-content { padding: 40px 24px 60px; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="experience.html">Experience</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<nav class="nav" id="mainNav">
+  <a class="nav-logo" href="index.html"><div class="nav-logo-dot"></div>pramod.dev</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-status"><div class="status-dot"></div>open to placement</div>
+    <a class="nav-hire" href="contact.html">hire me</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="page-hero-tag">Who I am</div>
+    <h1 style="font-family:var(--serif);font-size:clamp(44px,6vw,88px);line-height:.95;margin-bottom:20px;">About<br><em style="font-style:italic;color:var(--acc)">me</em></h1>
+    <p style="font-size:16px;color:var(--m1);max-width:500px;line-height:1.8;">MSc Computer Science student building intelligent systems — from CNNs to NLP pipelines to cloud deployments.</p>
+    <div class="page-hero-num">02</div>
+  </div>
+
+  <div class="about-content">
+
+    <!-- Bio + Highlights -->
+    <div class="about-grid">
+      <div>
+        <div class="label reveal">Bio</div>
+        <p class="about-bio reveal reveal-d1">I am a <strong>postgraduate Computer Science student</strong> at the University of East London, pursuing an MSc with an Industrial Placement pathway. My work spans <strong>machine learning, deep learning, NLP, computer vision</strong>, and <strong>cloud engineering</strong>.</p>
+        <p class="about-bio reveal reveal-d1">Before UEL I completed a <strong>Data Science internship via UpGrad</strong>, where I improved model accuracy by 18% and reduced stakeholder feedback cycles by 12% through automated data validation pipelines deployed on GCP.</p>
+        <p class="about-bio reveal reveal-d1">I am actively seeking a <strong>6-month placement year</strong> in London — ideally in ML Engineering, Software Engineering, Data Science, or Cloud Engineering. I hold a Student Visa and am available full-time during university holidays.</p>
+        <div class="about-highlights reveal reveal-d2">
+          <div class="hl-item">
+            <span class="hl-icon">&#127891;</span>
+            <div><div class="hl-title">MSc Computer Science — Industrial Placement</div><div class="hl-desc">University of East London · Sep 2024 – Present · London, UK</div></div>
+          </div>
+          <div class="hl-item">
+            <span class="hl-icon">&#9729;</span>
+            <div><div class="hl-title">Data Science Intern — UpGrad</div><div class="hl-desc">+18% model accuracy · -12% feedback cycles · GCP deployment · May 2024</div></div>
+          </div>
+          <div class="hl-item">
+            <span class="hl-icon">&#127981;</span>
+            <div><div class="hl-title">Bachelor's in Computer Science — Lovely Professional University</div><div class="hl-desc">2020 – 2024 · Algorithms, OOPs, Databases, Python, Java, C</div></div>
+          </div>
+          <div class="hl-item">
+            <span class="hl-icon">&#128205;</span>
+            <div><div class="hl-title">Based in London, UK</div><div class="hl-desc">Student Visa · up to 20 hrs/week term time · full-time holidays</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What I bring -->
+      <div>
+        <div class="label reveal">What I bring</div>
+        <div class="values-grid reveal reveal-d1">
+          <div class="value-card">
+            <div class="value-num">01</div>
+            <div class="value-title">ML from Scratch</div>
+            <div class="value-desc">I build and tune models end-to-end — feature engineering, architecture design, evaluation, and deployment — not just calling pretrained APIs.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-num">02</div>
+            <div class="value-title">Results That Ship</div>
+            <div class="value-desc">96.38% CNN accuracy, 87% churn prediction, 18% accuracy improvement in production — I track outcomes, not just completion.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-num">03</div>
+            <div class="value-title">Full-Stack ML</div>
+            <div class="value-desc">From Jupyter notebooks to Streamlit apps to Django web apps to GCP Cloud Run — I close the loop from model to user.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-num">04</div>
+            <div class="value-title">Explainability</div>
+            <div class="value-desc">I use SHAP, confusion matrices, and classification reports to make models legible to non-technical stakeholders — not just metrics.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="skills-section">
+      <div class="label reveal">Technical Skills</div>
+      <h2 class="sec-title reveal reveal-d1">Everything in my<br><em>toolkit</em></h2>
+      <div class="skills-grid reveal reveal-d2">
+        <div class="sg">
+          <div class="sg-label">Languages</div>
+          <div class="sg-tags"><span class="sg-tag">Python</span><span class="sg-tag">Java</span><span class="sg-tag">SQL</span><span class="sg-tag">JavaScript</span><span class="sg-tag">C</span></div>
+        </div>
+        <div class="sg">
+          <div class="sg-label">ML / DL Frameworks</div>
+          <div class="sg-tags"><span class="sg-tag">TensorFlow</span><span class="sg-tag">Keras</span><span class="sg-tag">Scikit-learn</span><span class="sg-tag">XGBoost</span><span class="sg-tag">PyTorch*</span></div>
+        </div>
+        <div class="sg">
+          <div class="sg-label">NLP</div>
+          <div class="sg-tags"><span class="sg-tag">BERT</span><span class="sg-tag">LSTM</span><span class="sg-tag">CNN text</span><span class="sg-tag">GloVe</span><span class="sg-tag">Tokenizers</span><span class="sg-tag">NLTK</span></div>
+        </div>
+        <div class="sg">
+          <div class="sg-label">Computer Vision</div>
+          <div class="sg-tags"><span class="sg-tag">CNN</span><span class="sg-tag">OpenCV</span><span class="sg-tag">PIL</span><span class="sg-tag">Image Augmentation</span></div>
+        </div>
+        <div class="sg">
+          <div class="sg-label">Cloud &amp; DevOps</div>
+          <div class="sg-tags"><span class="sg-tag">GCP</span><span class="sg-tag">Docker</span><span class="sg-tag">GitHub Actions</span><span class="sg-tag">Cloud Run</span><span class="sg-tag">BigQuery</span></div>
+        </div>
+        <div class="sg">
+          <div class="sg-label">Web Frameworks</div>
+          <div class="sg-tags"><span class="sg-tag">Django</span><span class="sg-tag">Flask</span><span class="sg-tag">FastAPI</span><span class="sg-tag">Streamlit</span></div>
+        </div>
+        <div class="sg">
+          <div class="sg-label">Data &amp; Visualisation</div>
+          <div class="sg-tags"><span class="sg-tag">Pandas</span><span class="sg-tag">NumPy</span><span class="sg-tag">Matplotlib</span><span class="sg-tag">Seaborn</span><span class="sg-tag">Power BI</span></div>
+        </div>
+        <div class="sg">
+          <div class="sg-label">Databases</div>
+          <div class="sg-tags"><span class="sg-tag">MySQL</span><span class="sg-tag">PostgreSQL</span><span class="sg-tag">SQLite</span></div>
+        </div>
+        <div class="sg">
+          <div class="sg-label">Tools</div>
+          <div class="sg-tags"><span class="sg-tag">Git</span><span class="sg-tag">GitHub</span><span class="sg-tag">Jupyter</span><span class="sg-tag">VS Code</span><span class="sg-tag">Linux</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align:center;padding:48px 0 0" class="reveal">
+      <h3 style="font-family:var(--serif);font-size:36px;margin-bottom:16px;">Want to know more?</h3>
+      <p style="color:var(--m1);margin-bottom:32px;font-size:16px;">Check out my full work history or get in touch directly.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn-p" href="experience.html">View Experience</a>
+        <a class="btn-o" href="contact.html">Contact Me</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-left">
+    <span class="footer-copy">© 2025 Pramod Baddhipadugu</span>
+    <span class="footer-tagline">Built with <span>HTML · CSS · JS</span></span>
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/pramod183" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/pramodreddyb" target="_blank">LinkedIn</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
